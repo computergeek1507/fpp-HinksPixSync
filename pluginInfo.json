@@ -1,0 +1,35 @@
+{
+    "repoName": "fpp-HinksPixSync",
+    "name": "HinksPix Sync",
+    "author": "Scott Hanson",
+    "description": "Sends and receives HinksPix SD-card show sync: FPP follows a HinksPix Master (Remote mode) or acts as Master for HinksPix Slaves (Player mode).",
+    "homeURL": "https://github.com/computergeek1507/fpp-HinksPixSync",
+    "srcURL": "https://github.com/computergeek1507/fpp-HinksPixSync.git",
+    "bugURL": "https://github.com/computergeek1507/fpp-HinksPixSync/issues",
+    "allowUpdates": 1,
+    "versions": [
+        {
+            "minFPPVersion": "10.0",
+            "maxFPPVersion": "0",
+            "branch": "main",
+            "sha": ""
+        }
+    ],
+    "privacy": {
+        "summary": "Listens for and broadcasts HinksPix sync packets (UDP port 47331) on your local network. Nothing else leaves this device.",
+        "sends": [
+            {
+                "to": "every device on your local network (UDP broadcast, port 47331), in Player mode only",
+                "what": "the time of day and which playlist item starts at which second",
+                "why": "so HinksPix controllers in Slave mode play along",
+                "alwaysOn": false
+            }
+        ],
+        "collects": [],
+        "sensors": [],
+        "remoteAccess": "none",
+        "systemChanges": [],
+        "closedCode": false,
+        "other": "Settings are kept in config/plugin.fpp-HinksPixSync. Anything on the local network can send the packets a HinksPix Master sends, and in Remote mode this FPP will follow them."
+    }
+}
